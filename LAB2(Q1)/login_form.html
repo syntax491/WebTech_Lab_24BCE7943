@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Form - Question 1</title>
+  <!-- Google Fonts (Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 4.7 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(45deg, #00dbde 0%, #fc00ff 100%);
+      padding: 20px;
+    }
+
+    .login-card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      padding: 45px 40px 35px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #333333;
+      margin-bottom: 35px;
+    }
+
+    .input-group {
+      margin-bottom: 22px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #333333;
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid #d9d9d9;
+      padding-bottom: 8px;
+      transition: border-color 0.3s ease;
+    }
+
+    .input-wrapper:focus-within {
+      border-bottom-color: #a64bf4;
+    }
+
+    .input-wrapper i {
+      color: #adadad;
+      font-size: 16px;
+      margin-right: 12px;
+      width: 16px;
+      text-align: center;
+    }
+
+    .input-wrapper input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: #333333;
+      background: transparent;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #adadad;
+    }
+
+    .forgot-password {
+      text-align: right;
+      margin-top: -12px;
+      margin-bottom: 28px;
+    }
+
+    .forgot-password a {
+      font-size: 12px;
+      color: #666666;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .forgot-password a:hover {
+      color: #a64bf4;
+    }
+
+    .login-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(to right, #00dbde, #fc00ff);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(252, 0, 255, 0.25);
+      transition: opacity 0.3s ease, transform 0.2s ease;
+    }
+
+    .login-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .divider-text {
+      text-align: center;
+      font-size: 13px;
+      color: #666666;
+      margin-top: 38px;
+      margin-bottom: 16px;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 18px;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .facebook {
+      background-color: #3b5998;
+    }
+
+    .twitter {
+      background-color: #1da1f2;
+    }
+
+    .google {
+      background-color: #ea4335;
+    }
+
+    .signup-section {
+      text-align: center;
+      margin-top: 65px;
+    }
+
+    .signup-section p {
+      font-size: 13px;
+      color: #666666;
+      margin-bottom: 8px;
+    }
+
+    .signup-section a {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333333;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s ease;
+    }
+
+    .signup-section a:hover {
+      color: #a64bf4;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <h1 class="login-title">Login</h1>
+
+    <form action="#" method="post">
+      <div class="input-group">
+        <label for="username">Username</label>
+        <div class="input-wrapper">
+          <i class="fa fa-user-o" aria-hidden="true"></i>
+          <input type="text" id="username" name="username" placeholder="Type your username" required />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <i class="fa fa-lock" aria-hidden="true"></i>
+          <input type="password" id="password" name="password" placeholder="Type your password" required />
+        </div>
+      </div>
+
+      <div class="forgot-password">
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="divider-text">Or Sign Up Using</div>
+
+    <div class="social-icons">
+      <a href="#" class="social-icon facebook" aria-label="Sign up with Facebook">
+        <i class="fa fa-facebook" aria-hidden="true"></i>
+      </a>
+      <a href="#" class="social-icon twitter" aria-label="Sign up with Twitter">
+        <i class="fa fa-twitter" aria-hidden="true"></i>
+      </a>
+      <a href="#" class="social-icon google" aria-label="Sign up with Google">
+        <i class="fa fa-google" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="signup-section">
+      <p>Or Sign Up Using</p>
+      <a href="#">Sign Up</a>
+    </div>
+  </div>
+</body>
+</html>
